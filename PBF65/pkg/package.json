@@ -1,0 +1,15 @@
+{
+  "name": "PBF65",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "PBF65_bg.wasm",
+    "PBF65.js",
+    "PBF65.d.ts"
+  ],
+  "main": "PBF65.js",
+  "types": "PBF65.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
