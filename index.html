@@ -83,6 +83,12 @@
         background-color: #ffffff;
         padding: 40px;
       }
+
+      ul.no-bullets {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+      }
     </style>
   </head>
   <body>
@@ -91,16 +97,23 @@
       <div class="container">
         <div class="text-content">
           <p>Hi there! I am Daniel Li, known online as <a href="https://github.com/FallingSky65" target="_blank">FallingSky65</a>. I'm a senior at Montgomery Blair High School with a passion for graphics programming. Here are some of my selected projects:</p>
-          <ul>
-            <li><a href="#PathTracerFS65">PathTracerFS65</a> (Sep 4, 2023)</li>
-            <li><a href="#Voxel65cpp">Voxel65cpp</a> (Jul, 2024)</li>
-            <li><a href="#SatPathVisualizer">SatPathVisualizer</a> (Aug, 2024)</li>
-            <li><a href="#Fluid65">Fluid65</a> (Aug 14, 2024)</li>
-            <li><a href="#FluidSim65">FluidSim65</a> (Feb 18, 2025)</li>
-            <li><a href="#metaleulerianfluid">metaleulerianfluid</a> (Mar 21, 2025)</li>
-            <li><a href="#LiquidMetal65">LiquidMetal65</a> (Jun 29, 2025)</li>
-            <li><a href="#rustyfluid65">rustyfluid65</a> (Apr-Oct 2026)</li>
-            <li><a href="#PBF65">PBF65</a> (Nov 29, 2026)</li>
+
+          <ul class="no-bullets">
+            <li><b>Other:</b></li>
+            <ul>
+              <li><a href="#PathTracerFS65">PathTracerFS65</a> (Sep 4, 2023)</li>
+              <li><a href="#Voxel65cpp">Voxel65cpp</a> (Jul, 2024)</li>
+              <li><a href="#SatPathVisualizer">SatPathVisualizer</a> (Aug, 2024)</li>
+            </ul>
+            <li><b>Fluid Simulations:</b></li>
+            <ol>
+              <li><a href="#Fluid65">Fluid65</a> (Aug 14, 2024)</li>
+              <li><a href="#FluidSim65">FluidSim65</a> (Feb 18, 2025)</li>
+              <li><a href="#metaleulerianfluid">metaleulerianfluid</a> (Mar 21, 2025)</li>
+              <li><a href="#LiquidMetal65">LiquidMetal65</a> (Jun 29, 2025)</li>
+              <li><a href="#rustyfluid65">rustyfluid65</a> (Apr-Oct 2026)</li>
+              <li><a href="#PBF65">PBF65</a> (Nov 29, 2026)</li>
+            </ol>
           </ul>
         </div>
         <div class="image-content">
@@ -198,13 +211,6 @@
       <p>This is my fifth fluid simulation. Using the Metal graphics API locks my code to Apple's ecosystem of hardware and software, so for better cross-platform compatibility I switched to a <a href="https://webgpu.org/" target="_blank">WebGPU</a> backend. This version boasts a hybrid bitonic sort to take advantage of local workgroup memory to reduce VRAM bandwidth bottlenecking, as well as improved physics and surface tension modeling. It can handle 100,000 particles at 60 FPS, nearly 200 times that of my first simulation.</p>
       <iframe src="https://www.youtube.com/embed/ugMpH08XqSo?si=M6ni_HV1aGs46HqG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-      <h1>Socials</h1>
-      <ul>
-        <li>Email - <a href="mailto:danielgongli.65@gmail.com" target="_blank">danielgongli.65@gmail.com</a></li>
-        <li>Youtube - <a href="https://www.youtube.com/channel/UCmtBW6iW_q2qnNMJOE57piA" target="_blank">@fallingsky65</a></li>
-        <li>GitHub - <a href="https://github.com/FallingSky65" target="_blank">FallingSky65</a></li>
-      </ul>
-
       <h1 id="PBF65">PBF65</h1>
       <ul>
         <li>Source code: <a href="https://github.com/FallingSky65/PBF65" target="_blank">https://github.com/FallingSky65/PBF65</a></li>
@@ -213,11 +219,18 @@
       </ul>
       <p>This is my sixth and most recent fluid simulation. My previous iteration still had some issues with web compatibility, it was only 2D not 3D, and above all, it feels unbearably slow to simulate. Though it runs at 60 FPS, the simulation time step has to be extremely small to keep the simulation stable, due to the nature of pressure forces in Weakly Compressible Smoothed Particle Hydrodynamics.</p>
       <p>For this simulation, I switched to a different method: <a href="https://dl.acm.org/doi/10.1145/2461912.2461984" target="_blank">Position Based Fluids (Macklin 2013)</a>. This enforces incompressibility through direct position adjustments via Jacobi iterations, allowing for much larger time steps.</p>
-      <p>Please try the <a href="./PBF65/PBF65.html" target="_blank">web demo in your browser!</a> If it doesn't work / is really slow, then your browser likely doesn't have webgpu support on by default. If you run a chromium based browser, enable the "ignore-gpu-blocklist", "enable-vulkan", "default-angle-vulkan", "vulkan-from-angle", and "enable-unsafe-webgpu" browser flags.</p>
-      <div class="image-content">
-        <img src="./PBF65/notes.jpg">
-      </div>
+      <iframe src="https://www.youtube.com/embed/0CqPPWJUCZU?si=tS7R7NRPGQIxYNuM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p>Please try the <a href="./PBF65/PBF65.html" target="_blank">web demo in your browser!</a> If it doesn't work / is really slow, then your browser likely doesn't have webgpu support on by default. If you run a chromium based browser, try enabling the "ignore-gpu-blocklist", "enable-vulkan", "default-angle-vulkan", "vulkan-from-angle", and "enable-unsafe-webgpu" browser flags.</p>
       <p>These are some notes I took based on the PBF paper.</p>
+      <img src="./PBF65/notes.jpg" style="max-width: 40%; height: auto;">
+      
+      <h1>Socials</h1>
+      <ul>
+        <li>Email - <a href="mailto:danielgongli.65@gmail.com" target="_blank">danielgongli.65@gmail.com</a></li>
+        <li>Youtube - <a href="https://www.youtube.com/channel/UCmtBW6iW_q2qnNMJOE57piA" target="_blank">@fallingsky65</a></li>
+        <li>GitHub - <a href="https://github.com/FallingSky65" target="_blank">FallingSky65</a></li>
+      </ul>
+
     </div>
   </body>
 </html>
